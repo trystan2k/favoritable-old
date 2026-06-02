@@ -2,8 +2,7 @@
   "$schema": "https://unpkg.com/knip@latest/schema.json",
   "entry": ["src/index.tsx"],
   "project": ["src/**/*.{ts,tsx}"],
-  "ignore": ["dist/**", ".rsbuild/**", "coverage/**", "src/**/routeTree.gen.ts"],
   "ignoreBinaries": ["only-allow", "oxfmt", "oxlint"],
-  "ignoreDependencies": ["@favoritable/test-config", "@favoritable/themes"],
+  "ignoreDependencies": ["@favoritable/themes"],
   "treatConfigHintsAsErrors": true
 }

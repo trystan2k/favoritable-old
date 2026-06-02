@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "~4.1.8",
-    "knip": "~5.62.0",
+    "knip": "~6.15.0",
     "vitest": "~4.1.8"
   }
 }

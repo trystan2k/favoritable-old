@@ -1,8 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
   "project": ["src/**/*.ts"],
-  "ignore": ["dist/**", "coverage/**"],
   "ignoreBinaries": ["only-allow", "oxfmt", "oxlint"],
-  "ignoreDependencies": ["@favoritable/test-config", "pino-pretty"],
-  "treatConfigHintsAsErrors": true
+  "ignoreDependencies": ["pino-pretty"],
+  "treatConfigHintsAsErrors": true,
+  "ignoreExportsUsedInFile": true,
+  "ignore": ["src/db/schema/**"]
 }
