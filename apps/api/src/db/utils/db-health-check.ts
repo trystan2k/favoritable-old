@@ -12,7 +12,7 @@ export async function checkDatabaseConnection(): Promise<boolean> {
     logger.info('✅ Database connection successful');
     return true;
   } catch (error) {
-    logger.error('❌ Database connection failed:', error instanceof Error ? error.message : error);
+    logger.error({ err: error }, '❌ Database connection failed');
     return false;
   }
 }
@@ -23,7 +23,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       process.exit(success ? 0 : 1);
     })
     .catch((error) => {
-      logger.error('Unexpected error during database health check:', error);
+      logger.error({ err: error }, 'Unexpected error during database health check');
       process.exit(1);
     });
 }
