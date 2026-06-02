@@ -109,7 +109,7 @@ describe('User Model Tests', () => {
     await db.insert(user).values(user1).returning().get();
 
     // Second user with same email should fail
-    await expect(db.insert(user).values(user2).returning().get()).rejects.toThrow();
+    await expect(db.insert(user).values(user2).returning().get()).rejects.toThrow('Failed query');
   });
 
   test('should update user information', async () => {

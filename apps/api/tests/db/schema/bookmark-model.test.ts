@@ -189,7 +189,9 @@ describe('Bookmark Model Tests', () => {
     };
 
     // Should fail due to foreign key constraint
-    await expect(db.insert(bookmark).values(newBookmark).returning().get()).rejects.toThrow();
+    await expect(db.insert(bookmark).values(newBookmark).returning().get()).rejects.toThrow(
+      'Failed query'
+    );
   });
 
   test('should update bookmark information', async () => {

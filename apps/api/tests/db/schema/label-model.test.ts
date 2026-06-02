@@ -108,7 +108,7 @@ describe('Label Model Tests', () => {
         .values(labelWithoutUserId as unknown as InsertLabelDTO)
         .returning()
         .get()
-    ).rejects.toThrow();
+    ).rejects.toThrow('Failed query');
   });
 
   test('should enforce foreign key constraint with user', async () => {
@@ -120,7 +120,9 @@ describe('Label Model Tests', () => {
     };
 
     // Should fail due to foreign key constraint
-    await expect(db.insert(label).values(labelWithInvalidUser).returning().get()).rejects.toThrow();
+    await expect(db.insert(label).values(labelWithInvalidUser).returning().get()).rejects.toThrow(
+      'Failed query'
+    );
   });
 
   test('should retrieve label with user relationship', async () => {
@@ -200,7 +202,9 @@ describe('Label Model Tests', () => {
     };
 
     // Should fail due to unique constraint on (name, userId)
-    await expect(db.insert(label).values(duplicateLabel).returning().get()).rejects.toThrow();
+    await expect(db.insert(label).values(duplicateLabel).returning().get()).rejects.toThrow(
+      'Failed query'
+    );
 
     // However, a different user should be able to create a label with the same name
     const anotherUser: InsertUserDTO = {

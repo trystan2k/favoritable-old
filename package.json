@@ -40,17 +40,17 @@
   },
   "devDependencies": {
     "husky": "~9.1.7",
-    "lint-staged": "~16.1.5",
-    "oxfmt": "~0.47.0",
-    "oxlint": "~1.62.0",
-    "turbo": "~2.9.14"
+    "lint-staged": "~17.0.7",
+    "oxfmt": "~0.53.0",
+    "oxlint": "~1.68.0",
+    "turbo": "~2.9.16"
   },
   "lint-staged": {
     "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx,json,jsonc,css,md,yml,yaml}": [
       "pnpm exec oxfmt --config .oxfmtrc.json --no-error-on-unmatched-pattern"
     ],
     "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}": [
-      "pnpm exec oxlint --config .oxlintrc.json --fix"
+      "pnpm exec oxlint --deny-warnings --config .oxlintrc.json --fix"
     ]
   },
   "packageManager": "pnpm@10.20.0",

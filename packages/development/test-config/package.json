@@ -12,8 +12,8 @@
   },
   "scripts": {
     "knip": "knip",
-    "lint": "pnpm -w exec oxlint --config .oxlintrc.json packages/development/test-config/vitest.config.ts",
-    "lint:fix": "pnpm -w exec oxlint --config .oxlintrc.json --fix packages/development/test-config/vitest.config.ts",
+    "lint": "pnpm -w exec oxlint --deny-warnings --config .oxlintrc.json packages/development/test-config/vitest.config.ts",
+    "lint:fix": "pnpm -w exec oxlint --deny-warnings --config .oxlintrc.json --fix packages/development/test-config/vitest.config.ts",
     "format": "pnpm -w exec oxfmt --config .oxfmtrc.json packages/development/test-config",
     "format:check": "pnpm -w exec oxfmt --config .oxfmtrc.json --check packages/development/test-config",
     "format:fix": "pnpm format",

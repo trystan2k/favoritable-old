@@ -30,6 +30,7 @@ const PROVIDER_CONFIG = {
   },
 } as const;
 
+/* oxlint-disable jsx-a11y/prefer-tag-over-role */
 function SocialIcon({ provider }: { provider: SocialLoginButtonProps['provider'] }) {
   switch (provider) {
     case 'google':
@@ -107,6 +108,7 @@ function SocialIcon({ provider }: { provider: SocialLoginButtonProps['provider']
       );
   }
 }
+/* oxlint-enable jsx-a11y/prefer-tag-over-role */
 
 export function SocialLoginButton({ provider, onClick }: SocialLoginButtonProps) {
   const config = PROVIDER_CONFIG[provider];
