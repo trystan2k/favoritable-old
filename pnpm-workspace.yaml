@@ -3,12 +3,11 @@ packages:
   - packages/*
   - packages/development/*
 
-onlyBuiltDependencies:
-  - '@bundled-es-modules/glob'
-  - better-sqlite3
-  - core-js
-  - esbuild
-  - oxc-resolver
-  - puppeteer
-  - sqlite3
-  - style-dictionary
+savePrefix: '~'
+minimumReleaseAge: 4320
+engineStrict: true
+allowBuilds:
+  '@bundled-es-modules/glob': true
+  esbuild: true
+  puppeteer: true
+  style-dictionary: true
