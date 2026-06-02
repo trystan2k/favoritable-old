@@ -10,7 +10,7 @@ export const zCustomValidator = <T extends ZodSchema, Target extends keyof Valid
 ) =>
   zValidator(target, schema, (result) => {
     if (!result.success) {
-      throw new MalFormedRequestError('Input data is invalid', result.error.errors);
+      throw new MalFormedRequestError('Input data is invalid', result.error.issues);
     }
   });
 

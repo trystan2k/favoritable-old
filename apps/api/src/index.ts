@@ -7,6 +7,7 @@ import { auth } from './auth.js';
 import { Container } from './core/dependency-injection/di.container.js';
 import { logger } from './core/logger.js';
 import { db } from './db/index.js';
+import { env, NodeEnvs } from './env.js';
 import { authErrorsHandler } from './errors/auth-errors.mappers.js';
 import { errorHandler } from './errors/errors.handlers.js';
 import { repositoryErrorsHandler } from './errors/repository-errors.mappers.js';
@@ -101,10 +102,12 @@ api.route(routes.labels, labelRoutes.routes);
 // Health check
 app.get('/health', (c) => c.text('OK'));
 
-// Start the server
-serve(app, (info) => {
-  logger.info(`Server is running on http://localhost:${info.port}`);
-  logger.info(`API documentation available at http://localhost:${info.port}/api/docs`);
-});
+// Avoid binding a real port when the app is imported by tests.
+if (env.NODE_ENV !== NodeEnvs.TEST) {
+  serve(app, (info) => {
+    logger.info(`Server is running on http://localhost:${info.port}`);
+    logger.info(`API documentation available at http://localhost:${info.port}/api/docs`);
+  });
+}
 
 export default app;

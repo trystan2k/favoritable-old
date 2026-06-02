@@ -1,4 +1,4 @@
-import { APIError as BetterAuthAPIError } from 'better-auth/api';
+import { isAPIError as isBetterAuthAPIError } from 'better-auth/api';
 
 import {
   APIError,
@@ -9,14 +9,13 @@ import {
   UnexpectedError,
 } from './errors.js';
 
-export const authErrorsHandler = (error: Error): Error | APIError => {
+export const authErrorsHandler = (error: unknown): Error | APIError => {
   if (error instanceof APIError) {
     return error;
   }
 
-  if (error instanceof BetterAuthAPIError) {
-    const statusCode = error.statusCode;
-    const message = error.message;
+  if (isBetterAuthAPIError(error)) {
+    const { statusCode, message } = error as { message: string; statusCode: number };
 
     switch (statusCode) {
       case 400:
@@ -35,5 +34,5 @@ export const authErrorsHandler = (error: Error): Error | APIError => {
     }
   }
 
-  return error;
+  return error instanceof Error ? error : new Error('Unknown authentication error');
 };

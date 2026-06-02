@@ -8,6 +8,7 @@ import { user } from './db/schema/user.schema.js';
 import { verification } from './db/schema/verification.schema.js';
 
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL || 'http://localhost:3000',
   database: drizzleAdapter(db, {
     provider: 'sqlite', // Using libsql/sqlite
     schema: {
