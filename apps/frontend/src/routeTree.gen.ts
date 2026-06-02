@@ -47,14 +47,14 @@ const protectedAboutRoute = protectedAboutRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof protectedRouteRouteWithChildren
+  '/': typeof IndexRoute
   '/login': typeof LoginRouteRouteWithChildren
   '/about': typeof protectedAboutRoute
   '/home': typeof protectedHomeRoute
   '/login/': typeof LoginIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof protectedRouteRouteWithChildren
+  '/': typeof IndexRoute
   '/about': typeof protectedAboutRoute
   '/home': typeof protectedHomeRoute
   '/login': typeof LoginIndexRoute
@@ -100,8 +100,8 @@ declare module '@tanstack/react-router' {
     }
     '/(protected)': {
       id: '/(protected)'
-      path: '/'
-      fullPath: '/'
+      path: ''
+      fullPath: ''
       preLoaderRoute: typeof protectedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
