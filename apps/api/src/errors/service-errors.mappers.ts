@@ -1,4 +1,4 @@
-import { APIError, MalFormedRequestError } from './errors';
+import { APIError, MalFormedRequestError } from './errors.js';
 
 export const serviceErrorsHandler = (error: Error): Error | APIError => {
   if (error instanceof APIError) {

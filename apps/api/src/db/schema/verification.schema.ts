@@ -1,6 +1,6 @@
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-import { trackingDates } from './common.schema';
+import { trackingDates } from './common.schema.js';
 
 export const verification = sqliteTable('verifications', {
   id: text('id').primaryKey(),

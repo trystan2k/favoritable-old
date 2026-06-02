@@ -1,4 +1,4 @@
-import pino from 'pino';
+import { pino } from 'pino';
 
 import { env, NodeEnvs } from '../env.js';
 import { LogLevels } from './types.js';
