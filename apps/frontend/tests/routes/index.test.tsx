@@ -26,12 +26,8 @@ describe('Index Route', () => {
 
       // Should see the login page content
       expect(screen.getByText('Choose your preferred sign-in method')).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: 'Google Continue with Google' })
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: 'Facebook Continue with Facebook' })
-      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Continue with Google/ })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Continue with Facebook/ })).toBeInTheDocument();
     });
   });
 
