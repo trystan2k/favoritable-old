@@ -1,7 +1,7 @@
 import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/react-router';
 import { render } from '@testing-library/react';
 import { act } from 'react';
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
 
 import { ThemeProvider } from '../src/contexts/ThemeContext';
 import { routeTree } from '../src/routeTree.gen';
@@ -29,7 +29,14 @@ type GetSessionResult = {
   error: Error | null;
 };
 
-const mocks = vi.hoisted(() => ({
+type MockAuthClient = {
+  signInSocial: Mock;
+  useSession: Mock<() => UseSessionResult>;
+  signOut: Mock;
+  getSession: Mock<() => Promise<GetSessionResult>>;
+};
+
+const mocks: MockAuthClient = vi.hoisted(() => ({
   useSession: vi.fn<() => UseSessionResult>(() => ({ data: null, isPending: false, error: null })),
   getSession: vi.fn<() => Promise<GetSessionResult>>(async () => ({
     data: null,
@@ -50,7 +57,7 @@ vi.mock('../src/lib/auth-client', () => ({
   },
 }));
 
-export const getMockAuthClient = () => ({
+export const getMockAuthClient = (): MockAuthClient => ({
   signInSocial: mocks.signInSocial,
   useSession: mocks.useSession,
   signOut: mocks.signOut,

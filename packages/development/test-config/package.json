@@ -21,8 +21,8 @@
     "check:fix": "pnpm lint:fix && pnpm format"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "~3.2.4",
+    "@vitest/coverage-v8": "~4.1.8",
     "knip": "~5.62.0",
-    "vitest": "~3.2.4"
+    "vitest": "~4.1.8"
   }
 }
