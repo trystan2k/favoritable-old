@@ -43,7 +43,7 @@
   "dependencies": {
     "@favoritable/themes": "workspace:*",
     "@tanstack/react-router": "~1.170.10",
-    "better-auth": "1.6.12",
+    "better-auth": "1.6.22",
     "lucide-react": "~1.17.0",
     "react": "~19.2.6",
     "react-aria-components": "~1.18.0",
